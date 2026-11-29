@@ -60,7 +60,6 @@ TRAFFIC_LIGHTS = [
 TAXIS = [
     (9, 11.25, 0),
     (-10, 12.75, 180),
-    (-3.75, 29, 90)
 ]
 
 CROSSWALKS = [
@@ -74,7 +73,7 @@ CROSSWALKS = [
 # Where the viewer stands (city x, y) and the point they face.
 # South-west corner, looking east across the avenue: skyline ahead,
 # Statue of Liberty on the right.
-SPAWN = {"position": (-22, -12), "look_at": (6, 0)}
+SPAWN = {"position": (-3, 30), "look_at": (-3, -3)}
 
 def add_hudson(render):
     return models.add_path(render, HUDSON_POINTS, HUDSON_WIDTH, WATER_COLOR, z=-0.94)
@@ -213,7 +212,7 @@ def load_new_york(render, loader):
 
     new_york.reparentTo(render)
     new_york.setScale(0.15)
-    new_york.setPos(-3, -3, 0)
+    new_york.setPos(-3, -3, 180)
 
     models.place_on_ground(new_york)
 

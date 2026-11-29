@@ -65,7 +65,7 @@ STREETLAMPS = [
 
 # Where the viewer stands (city x, y) and the point they face.
 # East quay, south of the bridge, looking across the Seine at the tower.
-SPAWN = {"position": (11, -14), "look_at": (-2, 8)}
+SPAWN = {"position": (16, -15), "look_at": (-2, 8)}
 
 CROSSWALKS = [
     (-10, 5, "horizontal"),
