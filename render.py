@@ -34,6 +34,15 @@ SPAWNS = {
     "new_york": new_york.SPAWN,
     "venice": venice.SPAWN,
     "maastricht": maastricht.SPAWN,
+    "sydney": sydney.SPAWN,
+}
+
+GROUND_ZS = {
+    "paris": paris.GROUND_Z,
+    "new_york": new_york.GROUND_Z,
+    "venice": venice.GROUND_Z,
+    "maastricht": maastricht.GROUND_Z,
+    "sydney": sydney.GROUND_Z,
 }
 # Cities with moving parts -> called every frame 
 ANIMATIONS = {
@@ -41,19 +50,18 @@ ANIMATIONS = {
 }
 CITY_SCALE = 10          # cm on the screen side per city unit
 EYE_HEIGHT = 1.6         # viewer's eye height above the city ground, in city units
-CITY_GROUND_Z = -1.0     # ground level used by the city files
 VIEWER_DISTANCE = 50     # typical eye distance from the screen, in cm
 
 # Scale and turn the city so the spawn point sits where the viewer's eyes are:
 # straight out from the screen centre, VIEWER_DISTANCE cm away, facing look_at.
-def place_viewer(scene, spawn):
+def place_viewer(scene, spawn, ground_z):
     x, y = spawn["position"]
     tx, ty = spawn["look_at"]
     heading = math.degrees(math.atan2(tx - x, ty - y))
     scene.setPos(0, 0, 0)
     scene.setHpr(heading, 0, 0)
     scene.setScale(CITY_SCALE)
-    eye = scene.getParent().getRelativePoint(scene, Point3(x, y, CITY_GROUND_Z + EYE_HEIGHT))
+    eye = scene.getParent().getRelativePoint(scene, Point3(x, y, ground_z + EYE_HEIGHT))
     scene.setPos(Point3(0, -VIEWER_DISTANCE, 0) - eye)
 
 # Panda3d-backed renderer which draws to a texture
@@ -196,7 +204,7 @@ class Renderer:
                 if FLATTEN_SCENE:
                     scene.flattenStrong()
                 if self.view_mode == "parallax" and requested_city in SPAWNS:
-                    place_viewer(scene, SPAWNS[requested_city])
+                    place_viewer(scene, SPAWNS[requested_city], GROUND_ZS[requested_city])
                 gc.collect()   # the glTF loader leaves reference cycles behind
                 current_city = requested_city
 

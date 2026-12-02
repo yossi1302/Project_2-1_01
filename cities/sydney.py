@@ -3,7 +3,7 @@ import models
 
 from panda3d.core import AmbientLight, DirectionalLight, CardMaker, TextureStage
 
-GROUND_Z = -1.0
+GROUND_Z = 8.0
 
 WATER_COLOR = (0.22, 0.38, 0.40, 1)
 
@@ -12,15 +12,15 @@ WATER_COLOR = (0.22, 0.38, 0.40, 1)
 
 # Where the viewer stands (city x, y) and the point they face.
 #SPAWN = {"position": (-22, -12), "look_at": (6, 0)}
-SPAWN = {"position": (11, -14), "look_at": (-2, 8)}
+SPAWN = {"position": (11, -150), "look_at": (-2, 8)}
 
 def load_sydney(render, loader):
     sydney = loader.loadModel("assets/models/opera_house.glb")
 
     sydney.reparentTo(render)
-    sydney.setScale(0.5)
-    sydney.setPos(0, 10, 0)
-    sydney.setHpr(70, 0, 0)
+    sydney.setScale(1)
+    sydney.setPos(10, 0, 0)
+    sydney.setHpr(50, 0, 0)
 
     models.place_on_ground(sydney)
 
