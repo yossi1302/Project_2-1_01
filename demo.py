@@ -21,6 +21,7 @@ CAMERA_INDEX = int(os.environ.get("CAMERA_INDEX", 1))  # cv2 device index; on my
 IPD_CM = 6.3        # distance between the viewer's pupils; 6.3 is the adult average
 FOCAL_PX = 1000     # camera focal length in pixels, for 1280x720 frames (estimate, not yet measured)
 TRACK_WIDTH = 320
+PARALLAX_STRENGTH = 0.1
 
 # Convert eye positions in camera pixels to an Eye relative to the screen.
 # The eye separation works as a ruler: IPD_CM / separation_px is cm per pixel
@@ -31,9 +32,9 @@ def eye_from_tracking(eyes, frame_w, frame_h, screen, focal_px=FOCAL_PX):
     cm_per_px = IPD_CM / eyes.separation_px
     mid = eyes.midpoint
     eye = Eye(
-        x=-(mid.x - frame_w / 2) * cm_per_px,  # webcam image isn't mirrored
-        y=focal_px * cm_per_px,
-        z=screen.cam_offset - (mid.y - frame_h / 2) * cm_per_px,
+        x=-(mid.x - frame_w / 2) * cm_per_px * PARALLAX_STRENGTH,  # webcam image isn't mirrored
+        y=focal_px * cm_per_px * PARALLAX_STRENGTH,
+        z=screen.cam_offset - (mid.y - frame_h / 2) * cm_per_px * PARALLAX_STRENGTH,
     )
     return eye if all(math.isfinite(value) for value in (eye.x, eye.y, eye.z)) else None
 
