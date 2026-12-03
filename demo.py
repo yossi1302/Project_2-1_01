@@ -21,7 +21,7 @@ CAMERA_INDEX = int(os.environ.get("CAMERA_INDEX", 1))  # cv2 device index; on my
 IPD_CM = 6.3        # distance between the viewer's pupils; 6.3 is the adult average
 FOCAL_PX = 1000     # camera focal length in pixels, for 1280x720 frames (estimate, not yet measured)
 TRACK_WIDTH = 320
-PARALLAX_STRENGTH = 0.1
+PARALLAX_STRENGTH = 0.2
 
 # Convert eye positions in camera pixels to an Eye relative to the screen.
 # The eye separation works as a ruler: IPD_CM / separation_px is cm per pixel
