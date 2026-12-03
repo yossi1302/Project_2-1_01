@@ -61,5 +61,7 @@ For the future, we plan to improve the existing components and add some more fea
 
 ## Credits
 
+- Eiffel Tower model (Paris): [Free3D](https://free3d.com/fr/3d-model/tour-eiffel-237685.html), free licence.
 - Gondola model (Venice): [1DesignTool 3D library](https://1designtool.com/3d/models/canal-city-gondola), free licence.
+- Statue of Liberty (New York): [Innerscene] (https://www.innerscene.com/tools/library/3d-parts/statue-of-liberty-on-its-pedestal-c8a7318f), free licence.
 
